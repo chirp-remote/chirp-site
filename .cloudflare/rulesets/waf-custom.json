@@ -1,0 +1,17 @@
+{
+  "description": "usechirp.app: custom WAF rules. Versioned in .cloudflare/rulesets/; see docs/website.md.",
+  "rules": [
+    {
+      "ref": "usechirp_block_probes",
+      "description": "Block scans for files and panels the site does not have, so they never reach GitHub Pages",
+      "expression": "(lower(http.request.uri.path) contains \"/.env\") or (lower(http.request.uri.path) contains \"/.git\") or (lower(http.request.uri.path) contains \"/.aws\") or (lower(http.request.uri.path) contains \"/.ssh\") or (lower(http.request.uri.path) contains \"/.svn\") or (lower(http.request.uri.path) contains \"/.ds_store\") or (lower(http.request.uri.path) contains \"/.htaccess\") or (lower(http.request.uri.path) contains \"/.htpasswd\") or (lower(http.request.uri.path) contains \"/wp-\") or (lower(http.request.uri.path) contains \"/wordpress\") or (lower(http.request.uri.path) contains \"/xmlrpc\") or (lower(http.request.uri.path) contains \"/phpinfo\") or (lower(http.request.uri.path) contains \"/phpmyadmin\") or (lower(http.request.uri.path) contains \"/actuator\") or (lower(http.request.uri.path) contains \"/_profiler\") or (lower(http.request.uri.path) contains \"/cgi-bin\") or (lower(http.request.uri.path) contains \"/vendor/\") or (lower(http.request.uri.path) contains \"/node_modules\") or (lower(http.request.uri.path) contains \"tfstate\") or (lower(http.request.uri.path) contains \"..;\") or ends_with(http.request.uri.path, \"~\") or (http.request.uri.path.extension in {\"php\" \"asp\" \"aspx\" \"jsp\" \"cgi\" \"env\" \"zip\" \"gz\" \"tgz\" \"tar\" \"rar\" \"7z\" \"sql\" \"bak\" \"old\" \"orig\" \"original\" \"save\" \"swp\" \"backup\" \"log\" \"ini\" \"yml\" \"yaml\" \"pem\" \"key\" \"tfstate\"})",
+      "action": "block"
+    },
+    {
+      "ref": "usechirp_block_writes",
+      "description": "The site is read-only: nothing on it takes a POST, PUT or DELETE, so GitHub Pages need not answer them with a 405",
+      "expression": "(http.host in {\"usechirp.app\" \"www.usechirp.app\"} and not http.request.method in {\"GET\" \"HEAD\" \"OPTIONS\"})",
+      "action": "block"
+    }
+  ]
+}
