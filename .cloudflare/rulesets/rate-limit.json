@@ -1,0 +1,17 @@
+{
+  "description": "usechirp.app: rate limit. Versioned in .cloudflare/rulesets/; see docs/website.md.",
+  "rules": [
+    {
+      "ref": "usechirp_rate_limit",
+      "description": "More than 100 requests in 10 seconds from one address to one Cloudflare data centre: block it for 10 seconds. A page and all its assets are about 25 requests; the Free plan allows one rule, a 10 second period and a 10 second block",
+      "expression": "(http.host in {\"usechirp.app\" \"www.usechirp.app\" \"status.usechirp.app\"})",
+      "action": "block",
+      "ratelimit": {
+        "characteristics": ["cf.colo.id", "ip.src"],
+        "period": 10,
+        "requests_per_period": 100,
+        "mitigation_timeout": 10
+      }
+    }
+  ]
+}

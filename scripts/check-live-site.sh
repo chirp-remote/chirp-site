@@ -121,6 +121,22 @@ check_once() {
 			check_headers "www /$path" "$work/headers" "$path" || fail=1
 		fi
 	done
+
+	# What the WAF rules in .cloudflare/rulesets/waf-custom.json turn away at
+	# the edge: a scan for files the site has never had, and a write.
+	local probe code
+	for probe in ".env" "wp-config.php.bak" "actuator/heapdump" "backup.zip" "terraform.tfstate.backup" "xmlrpc.php"; do
+		code="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$base/$probe?check=$RANDOM" || true)"
+		if [ "$code" != "403" ]; then
+			echo "/$probe: $code, want 403 from the WAF's usechirp_block_probes rule"
+			fail=1
+		fi
+	done
+	code="$(curl -sS --max-time 20 -o /dev/null -X POST -w '%{http_code}' "$base/" || true)"
+	if [ "$code" != "403" ]; then
+		echo "POST /: $code, want 403 from the WAF's usechirp_block_writes rule"
+		fail=1
+	fi
 	return "$fail"
 }
 
