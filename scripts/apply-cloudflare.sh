@@ -5,7 +5,8 @@
 # the files are the reference, and a rule added in the dashboard that is not in
 # them is drift. Run it after any change to those files.
 #
-# The token needs to edit the zone's transform rules and configuration rules.
+# The token needs to edit the zone's transform rules, configuration rules,
+# cache rules, and WAF (custom rules and rate limiting rules).
 # It is read from CLOUDFLARE_API_TOKEN if set, otherwise asked for without
 # echoing; it is never written anywhere.
 #
@@ -25,6 +26,9 @@ zone=588dc7bfe393569ce736dce02eac5795
 declare -A phase=(
 	[response-headers.json]=http_response_headers_transform
 	[config-settings.json]=http_config_settings
+	[waf-custom.json]=http_request_firewall_custom
+	[rate-limit.json]=http_ratelimit
+	[cache.json]=http_request_cache_settings
 )
 
 for f in .cloudflare/rulesets/*.json; do

@@ -33,3 +33,8 @@ jobs:
 
       - name: Check
         run: ./scripts/check-live-site.sh
+
+      # DNS, not a ruleset: nothing in this repository holds the records, so
+      # the weekly run is what notices if they go.
+      - name: CAA records
+        run: ./scripts/check-caa.sh
