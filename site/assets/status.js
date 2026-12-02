@@ -9,7 +9,20 @@
 (function () {
   "use strict";
 
-  var main = document.getElementById("status");
+  // The line under a server's name: whatever the API gave of operator,
+  // region and address, then the CDN note. Every field is optional; one that
+  // is absent, empty or not text is left out.
+  function metaLine(s, cdnNote) {
+    function str(v) { return typeof v === "string" ? v : ""; }
+    var host = "";
+    if (str(s.url)) {
+      try { host = new URL(s.url).host; } catch (e) { host = s.url; }
+    }
+    return [str(s.operator), str(s.region), host, s.behind_cdn ? cdnNote : ""].filter(Boolean).join(" · ");
+  }
+  if (typeof module !== "undefined" && module.exports) module.exports = { metaLine: metaLine };
+
+  var main = typeof document === "undefined" ? null : document.getElementById("status");
   if (!main) return;
   var API = main.getAttribute("data-api");
   var HISTORY_EVERY = 5 * 60 * 1000;
@@ -213,9 +226,8 @@
     if (s["new"]) c.badges.appendChild(badge(L["new"], "#def-new", "new"));
     if (s.listing === "suspended") c.badges.appendChild(badge(L.suspended, "#def-suspended", "suspended"));
 
-    var host = "";
-    try { host = new URL(s.url).host; } catch (e) { host = String(s.url || ""); }
-    c.meta.textContent = [s.operator, s.region, host, s.behind_cdn ? L.cdn : ""].filter(Boolean).join(" · ");
+    c.meta.textContent = metaLine(s, L.cdn);
+    c.meta.hidden = !c.meta.textContent;
 
     var up = s.uptime || {};
     ["24h", "30d", "90d"].forEach(function (w) {

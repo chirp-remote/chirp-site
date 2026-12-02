@@ -105,6 +105,15 @@
                 <li><b>Session content (screen, input, and files):</b> direct session traffic between devices is end-to-end encrypted. Fabrintek servers <b>cannot view</b>, intercept, or store your screen video, keystrokes, mouse input, clipboard data, or transferred files.</li>
                 <li><b>Zero data sales:</b> we never sell, monetize, or share data with advertising networks or commercial brokers.</li>
               </ul>
+
+              <p>Who handles what, so you know exactly what each party can see:</p>
+              <ul>
+                <li><b>Nobody in between reads or changes your session.</b> Its content is end-to-end encrypted. Before anyone is asked for consent, the two Chirps run a password-authenticated key exchange (PAKE) over the four secret digits of the code, which never leave the two people.</li>
+                <li><b>Cloudflare</b> serves this website and carries the setup of the connection. It sees your IP address, the time, and the six routing digits of the code. It never sees the four secret digits or any session content.</li>
+                <li><b>Public Nostr relays</b>, when Chirp uses them to set up a connection, see ephemeral keys, times, message sizes, and the IP address of whoever connects to them. The messages are encrypted to the other Chirp, so they learn nothing of their content.</li>
+                <li><b>The connection service (STUN and TURN)</b>, when a direct connection is not possible, sees the IP addresses involved and the volume of traffic. The traffic it forwards is encrypted end to end.</li>
+                <li><b>Between the two computers</b>, when the connection is direct, each one sees the other's IP address.</li>
+              </ul>
             </div>
           </section>
 
