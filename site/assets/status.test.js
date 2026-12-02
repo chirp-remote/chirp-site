@@ -27,4 +27,9 @@ describe("the status page's line under a server's name", () => {
   test("shows an address that is not a URL as it is", () => {
     expect(metaLine({ url: "not a url" }, "cdn")).toBe("not a url");
   });
+
+  test("an entry with only the remaining fields gives an empty line", () => {
+    const s = { id: "a", kind: "node", new: false, listing: "listed", state: "up", latency_ms: 40, uptime: {} };
+    expect(metaLine(s, "cdn")).toBe("");
+  });
 });
