@@ -110,6 +110,8 @@
     by: "Por Fabrintek · AGPL-3.0",
     source: "Código-fonte",
     howChirpWorks: "Como o Chirp funciona",
+    discussions: "Comunidade",
+    conduct: "Código de Conduta",
     security: "Vulnerabilidades:",
     networkStatus: "Status da rede",
     stKicker: "Rede pública",
@@ -188,6 +190,38 @@
     how4Text: "<p>A caixa de diálogo de consentimento oferece interruptores independentes para visualização da tela, controle remoto de mouse e teclado, sincronização de área de transferência e transferência de arquivos:</p><ul><li><b>Interruptores independentes:</b> apenas <i>Ver sua tela</i> inicia ativado; mouse/teclado e arquivos só são concedidos se ativados ativamente.</li><li><b>Proteção de privacidade:</b> senhas copiadas de gerenciadores de senhas nunca saem da máquina.</li><li><b>Roteamento efêmero em memória:</b> a rede pública processa o encontro entre dispositivos em memória volátil, sem reter históricos nem traçar perfis de usuários.</li></ul>",
     how5Title: "5. Compromissos fundamentais do projeto",
     how5Text: "<li><b>Sem recursos bloqueados:</b> tela, controle, área de transferência e arquivos fazem parte do núcleo gratuito e livre, permanentemente.</li><li><b>Zero telemetria:</b> sem SDKs de rastreamento, sem cookies, sem analytics.</li><li><b>100% código aberto:</b> sob a licença AGPL-3.0-only, com compilações reproduzíveis assinadas criptograficamente via Sigstore Cosign.</li>",
+    conductKicker: "Comunidade e Padrões",
+    conductTitle: "Código de Conduta",
+    conductLede: "Assumimos o compromisso de tornar a participação na comunidade do Chirp uma experiência acolhedora, inclusiva e livre de assédio para todas as pessoas.",
+    conductPledgeTitle: "1. Nosso compromisso",
+    conductPledgeText: "Como membros, colaboradores e líderes, comprometemo-nos a fazer da nossa comunidade um ambiente aberto, diverso e respeitoso, independentemente de idade, deficiência, etnia, identidade de gênero, nacionalidade, aparência física, raça, religião ou nível de experiência.",
+    conductStandardsTitle: "2. Nossos padrões",
+    conductStandardsText: "<p>Exemplos de comportamentos que contribuem para um ambiente positivo:</p><ul><li><b>Comportamento positivo:</b> demonstrar empatia, gentileza, colaboração respeitosa e aceitação cortês de críticas construtivas.</li><li><b>Comportamento inaceitável:</b> assédio, provocações destrutivas, comentários depreciativos ou insultuosos, ataques pessoais e publicação de informações privadas alheias sem autorização expressa.</li></ul>",
+    conductEnforceTitle: "3. Aplicação e canal de denúncia",
+    conductEnforceText: "Casos de comportamento abusivo, de assédio ou inaceitável podem ser reportados confidencialmente para security@fabrintek.com.br. Todas as denúncias serão analisadas e investigadas de forma rápida e imparcial.",
+    conductGuideTitle: "4. Diretrizes de aplicação",
+    conductGuideText: "<li><b>1. Correção:</b> aviso verbal ou escrito privado explicando o impacto do comportamento inadequado.</li><li><b>2. Advertência:</b> advertência formal com consequências em caso de reincidência.</li><li><b>3. Suspensão temporária:</b> afastamento temporário de qualquer interação pública com a comunidade.</li><li><b>4. Banimento permanente:</b> exclusão permanente da comunidade em razão de violações graves ou reiteradas.</li>",
+    commKicker: "Comunidade",
+    commTitle: "Comunidade do Chirp",
+    commLede: "Um lugar para conversar sobre o uso do Chirp, como ele é feito e para onde ele vai. Valorizamos privacidade, segurança e colaboração respeitosa.",
+    commPrinTitle: "1. Como participar",
+    commPrinText: "<p>O Chirp se apoia na confiança e no respeito mútuo. Para que as conversas sejam úteis:</p><ul><li><b>Feedback construtivo:</b> são bem-vindas ideias bem pensadas, relatos de bugs com os passos para reproduzi-los, sugestões de acessibilidade e melhorias de desempenho.</li><li><b>Respeito:</b> esperamos que todos sigam o nosso <a href=\"/conduct/\">código de conduta</a> e tratem os outros com cortesia. Desrespeito e provocações são moderados na hora.</li><li><b>Vulnerabilidades em particular:</b> nunca publique uma possível vulnerabilidade numa discussão aberta. Envie para <code>security@fabrintek.com.br</code>, conforme o nosso processo de divulgação coordenada.</li></ul>",
+    commChanTitle: "2. Onde conversar",
+    commChanDesc: "Participe das conversas no GitHub Discussions do Chirp:",
+    commChanIdeasTitle: "Ideias e sugestões de recursos",
+    commChanIdeasDesc: "Sugira melhorias, ideias de protocolo, mudanças na interface e suporte a mais plataformas.",
+    commChanIdeasBtn: "Propor uma ideia &rarr;",
+    commChanShowTitle: "Mostre como você usa",
+    commChanShowDesc: "Conte como você usa o Chirp: ajudando a família, em TI remota, em acessibilidade ou com o seu próprio relay.",
+    commChanShowBtn: "Contar como uso &rarr;",
+    commChanQATitle: "Perguntas e ajuda",
+    commChanQADesc: "Tire dúvidas com mantenedores e outros usuários sobre travessia de NAT, firewalls e compilação.",
+    commChanQABtn: "Fazer uma pergunta &rarr;",
+    commChanEngTitle: "Design e arquitetura",
+    commChanEngDesc: "Conversas aprofundadas sobre relays só em memória, sinalização WebRTC, a interface em Fyne e o modelo de segurança.",
+    commChanEngBtn: "Entrar na discussão &rarr;",
+    commModTitle: "3. Moderação",
+    commModText: "<p>Para manter as conversas no foco:</p><ul><li><b>Golpes e spam:</b> ferramentas de ajuda remota são as preferidas de golpistas. Comentários que promovem golpes, ferramentas não verificadas ou spam são removidos, e as contas, restringidas.</li><li><b>Reações contam:</b> os mantenedores revisam com frequência os tópicos com mais reações positivas (👍, 🚀, ❤️) e os levam para o roadmap.</li><li><b>Sem rastreamento:</b> esta página é HTML estático, sem scripts de rastreamento e sem cookies.</li></ul>"
   };
 
   // Words the script itself writes.
@@ -232,6 +266,14 @@
     howpage: {
       en: ["How Chirp Works — Chirp", "One binary on both sides, instant connection codes, explicit on-screen consent, and zero telemetry: the definitive product model of Chirp."],
       "pt-BR": ["Como o Chirp Funciona — Chirp", "Um executável único nas duas pontas, códigos de conexão efêmeros, consentimento explícito na tela e zero telemetria: o modelo de produto definitivo do Chirp."]
+    },
+    conduct: {
+      en: ["Code of Conduct — Chirp", "Chirp community standards, pledge, and enforcement guidelines adapted from the Contributor Covenant 2.1."],
+      "pt-BR": ["Código de Conduta — Chirp", "Padrões da comunidade Chirp, compromisso e diretrizes de moderação adaptados do Contributor Covenant 2.1."]
+    },
+    community: {
+      en: ["Community — Chirp", "A place to talk about using Chirp, how it is built, and where it goes next."],
+      "pt-BR": ["Comunidade — Chirp", "Um lugar para conversar sobre o uso do Chirp, como ele é feito e para onde ele vai."]
     }
   };
 
