@@ -86,5 +86,12 @@ describe("site translations in site.js", () => {
       const err = validateMarkup(key, val);
       expect(err).toBeNull();
     });
+
+    // site.js decodes only &lt; &gt; and &amp;; any other entity would show
+    // on the page as written, e.g. "&rarr;" instead of "→".
+    test(`translation key "${key}" uses characters, not entities`, () => {
+      const others = (rawVal.match(/&[a-zA-Z0-9#]+;/g) || []).filter(e => !["&lt;", "&gt;", "&amp;"].includes(e));
+      expect(others).toEqual([]);
+    });
   }
 });
