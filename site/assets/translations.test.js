@@ -93,5 +93,12 @@ describe("site translations in site.js", () => {
       const others = (rawVal.match(/&[a-zA-Z0-9#]+;/g) || []).filter(e => !["&lt;", "&gt;", "&amp;"].includes(e));
       expect(others).toEqual([]);
     });
+
+    // build-site.sh moves the HTML's links under /pt/, but not these strings,
+    // so a Portuguese link to /conduct/ would land on the English URL.
+    test(`translation key "${key}" links inside /pt/`, () => {
+      const internal = [...rawVal.matchAll(/href=\\?"(\/[^"\\]*)/g)].map(m => m[1]);
+      expect(internal.filter(h => !h.startsWith("/pt/"))).toEqual([]);
+    });
   }
 });
