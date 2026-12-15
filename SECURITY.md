@@ -7,7 +7,7 @@ covers it: what is in scope, how reports are handled, and how quickly.
 
 Report a vulnerability in the site privately, through this repository's
 **Security → Report a vulnerability**, or by email to
-security@fabrintek.com.br. Please do not open a public issue.
+security@usechirp.app. Please do not open a public issue.
 
 The site's own defences, which a report is most likely to concern:
 
