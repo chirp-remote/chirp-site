@@ -24,6 +24,28 @@ and the site in Chirp's repository.
    The `_github-pages-challenge-chirp-remote` `TXT` record must stay.
 6. **usechirp.app behind Cloudflare**, which adds the security headers GitHub
    Pages cannot set. See [The headers](#the-headers).
+7. **CAA records** (DNS, so no ruleset holds them): only the certificate
+   authorities the site uses may issue for `usechirp.app`. Cloudflare adds its
+   own CAs' records once the zone has any, so what is added by hand is
+   GitHub Pages' and a contact:
+
+   ```
+   usechirp.app.  CAA  0 issue "letsencrypt.org"
+   usechirp.app.  CAA  0 issuewild "letsencrypt.org"
+   usechirp.app.  CAA  0 issue "pki.goog; cansignhttpexchanges=yes"
+   usechirp.app.  CAA  0 issuewild "pki.goog; cansignhttpexchanges=yes"
+   usechirp.app.  CAA  0 issue "ssl.com"
+   usechirp.app.  CAA  0 issuewild "ssl.com"
+   usechirp.app.  CAA  0 iodef "mailto:security@fabrintek.com.br"
+   ```
+
+   A CA outside the list that is asked to issue refuses and writes to the
+   `iodef` address. Adding a CA the site starts using (a new host in front of
+   it, say) is part of that change: without its record, issuance fails and a
+   renewal can take the site down. `scripts/check-caa.sh` checks weekly that
+   the records are there. Before moving the domain
+   ([Moving the domain](#moving-the-domain)), keep the records the new provider
+   needs.
 
 ## Moving the site between repositories
 
@@ -107,11 +129,40 @@ set back to Full (strict) with the automatic mode off. Leave that mode off.
 
 The rules in [`.cloudflare/rulesets/`](../.cloudflare/rulesets/) are loaded
 with `scripts/apply-cloudflare.sh`, which asks for an API token allowed to
-edit the zone's transform rules and configuration rules, and puts each file
-into its phase. The token reaches `curl` on its standard input, not in its
+edit the zone's transform rules, configuration rules, cache rules and WAF
+(custom rules and rate limiting), and puts each file into its phase. The token reaches `curl` on its standard input, not in its
 arguments, which other processes on the machine can read. A `PUT` replaces every rule in that phase, which is the point:
 the files are the reference, and a rule added in the dashboard that is not in
 them is drift. Run it again after any change to them.
+
+### What Cloudflare turns away, and what it keeps
+
+The site is static, so a scan for files it never had finds nothing. These
+rules answer such requests at Cloudflare's edge, so GitHub Pages need not:
+
+| Rule (file) | What it does |
+| --- | --- |
+| `usechirp_block_probes` (`waf-custom.json`) | blocks paths the site has never had: dotfiles (`/.env`, `/.git`), CMS and framework panels (`/wp-`, `/xmlrpc`, `/phpmyadmin`, `/actuator`, `/_profiler`, `/cgi-bin`), `..;` traversal, backup and secret files (`.zip`, `.bak`, `.sql`, `.log`, `.pem`, `tfstate`, a trailing `~`) and server-side extensions (`.php`, `.asp`, `.jsp`) |
+| `usechirp_block_writes` (`waf-custom.json`) | blocks anything but GET, HEAD and OPTIONS on the site: nothing there takes a write |
+| `usechirp_rate_limit` (`rate-limit.json`) | more than 100 requests in 10 seconds from one address blocks it for 10 seconds, on the site and the status host; the Free plan allows one rule with those values |
+| `usechirp_cache_pages` (`cache.json`) | keeps the pages at the edge for the ten minutes GitHub Pages already allows, and a not-found for one, so a repeated request does not reach GitHub; errors are never kept |
+
+Cloudflare's managed rules (the Free Managed Ruleset), the DDoS protection and
+Browser Integrity Check stay on as they are. Bot Fight Mode stays off, for the
+reason below.
+
+`scripts/check-rulesets.sh` runs in CI and reads the block rule's strings and
+extensions, failing if any page or asset in the built site matches one: the
+rule cannot lock the site out of itself without a pull request noticing.
+`scripts/check-live-site.sh` then checks, after each deploy and weekly, that
+the probes above answer 403 at usechirp.app and a POST does too. Because of
+that check, **load the rules before merging a change to them**, or the verify
+step of the next deploy fails until they are.
+
+The cache rule is the one a mistake would hurt: it holds a page for up to ten
+minutes after a deploy, and GitHub Pages' own cache already does. A page that
+must change at once is purged in the dashboard (Caching → Configuration →
+Purge Cache).
 
 ### Cloudflare must not rewrite the pages
 

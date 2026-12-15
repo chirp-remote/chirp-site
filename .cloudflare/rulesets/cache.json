@@ -1,0 +1,30 @@
+{
+  "description": "usechirp.app: cache rules. Versioned in .cloudflare/rulesets/; see docs/website.md.",
+  "rules": [
+    {
+      "ref": "usechirp_cache_pages",
+      "description": "Keep the pages at Cloudflare's edge for the ten minutes GitHub Pages already allows, so a request GitHub need not answer does not reach it. Not-found answers for a minute, errors not at all",
+      "expression": "(http.host in {\"usechirp.app\" \"www.usechirp.app\"})",
+      "action": "set_cache_settings",
+      "action_parameters": {
+        "cache": true,
+        "edge_ttl": {
+          "mode": "override_origin",
+          "default": 600,
+          "status_code_ttl": [
+            {
+              "status_code_value": 404,
+              "value": 60
+            },
+            {
+              "status_code_range": {
+                "from": 500
+              },
+              "value": -1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

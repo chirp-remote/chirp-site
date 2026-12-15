@@ -58,3 +58,8 @@ jobs:
 
       - name: Build
         run: ./scripts/build-site.sh _site
+
+      # The Cloudflare block rule matches paths by pattern; this keeps it
+      # from ever matching a page or asset the site serves.
+      - name: Cloudflare rules are well formed and leave the site alone
+        run: ./scripts/check-rulesets.sh _site
