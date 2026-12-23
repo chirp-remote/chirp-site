@@ -19,9 +19,8 @@ against the link cases Chirp keeps, at the commit `test/chirp-vectors.lock` pins
 ```
 
 Pushes to `main` are published to GitHub Pages and then checked against what
-usechirp.app serves. [docs/website.md](docs/website.md) covers the hosting,
-Cloudflare in front of it, the security headers, and the settings no pull
-request can deliver.
+usechirp.app serves. [docs/website.md](docs/website.md) covers the
+security headers and the checks.
 
 ## Licence
 
